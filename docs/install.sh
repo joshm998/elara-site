@@ -14,7 +14,7 @@ if [ "$EUID" -eq 0 ]; then
 fi
 
 echo "This will install Elara Desktop from COPR"
-read -p "Continue? (y/n): " -n 1 -r < /dev/tty
+read -p "Continue? (y/n): " -r < /dev/tty
 echo ""
 
 if [[ ! $REPLY =~ ^[Yy]$ ]]; then
