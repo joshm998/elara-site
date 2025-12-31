@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elara Desktop</title>
+    <link rel="stylesheet" href="variables.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-body);
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .bg-pattern svg {
+            width: 100%;
+            height: 100%;
+        }
+        
+        .bg-pattern path {
+            stroke: var(--grid-stroke);
+        }
+
+        header {
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            color: var(--text-accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-body);
+        }
+
+        .hero {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 6rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 4rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.02em;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-muted);
+            margin-bottom: 3rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .install-box {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            margin: 2rem auto;
+            max-width: 700px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .install-box pre {
+            color: var(--text-body);
+            font-family: var(--font-mono);
+            font-size: 1rem;
+            overflow-x: auto;
+        }
+
+        .platform-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+
+        .btn {
+            padding: 0.875rem 1.75rem;
+            background: var(--bg-button);
+            border: 1px solid var(--bg-button-hover);
+            border-radius: var(--radius-sm);
+            color: var(--text-accent);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn:hover {
+            background: var(--bg-button-hover);
+            border-color: var(--border-button-hover);
+        }
+
+        section {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 5rem 2rem;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: var(--radius-md);
+            padding: 2rem;
+            transition: transform 0.2s;
+        }
+
+        .feature:hover {
+            transform: translateY(-4px);
+            border-color: var(--border-hover);
+        }
+
+        .feature h3 {
+            color: var(--text-accent);
+            font-size: 1.25rem;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+        }
+
+        .feature p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-footer);
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--text-body);
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .platform-buttons {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern">
+        <svg>
+            <defs>
+                <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+                    <path d="M 50 0 L 0 0 0 50" fill="none" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+    </div>
+
+    <header>
+        <nav>
+            <a href="/" class="logo">Elara Desktop</a>
+            <ul class="nav-links">
+                <li><a href="#features">Features</a></li>
+                <li><a href="docs.html">Documentation</a></li>
+                <li><a href="https://github.com/joshm998/elara">GitHub</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <h1>Elara Desktop</h1>
+            <p>A desktop environment setup based on Labwc for a modern but lightweight experience</p>
+
+            <div class="install-box">
+                <pre>wget -qO- https://elara.dev/install.sh | bash</pre>
+            </div>
+
+            <div class="platform-buttons">
+                <a href="docs.html#install-fedora" class="btn">Fedora Linux</a>
+                <a href="docs.html#install-asahi" class="btn">Apple Silicon M1/M2</a>
+            </div>
+        </section>
+
+        <section id="features">
+            <h2 class="section-title">Features</h2>
+            <div class="features">
+                <div class="feature">
+                    <h3>Fast & Lightweight</h3>
+                    <p>Optimized for both x86_64 and ARM64 architectures</p>
+                </div>
+                <div class="feature">
+                    <h3>Apple Silicon Ready</h3>
+                    <p>Native support for M1/M2 Macs using Asahi Linux</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Elara Desktop</p>
+        <p style="margin-top: 0.5rem;">
+            <a href="https://github.com/joshm998/elara">GitHub</a> •
+            <a href="https://github.com/joshm998/elara/blob/main/LICENSE">License</a>
+        </p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elara Desktop - Documentation</title>
+    <link rel="stylesheet" href="variables.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-body);
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+
+        .bg-pattern {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+        }
+
+        .bg-pattern svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .bg-pattern path {
+            stroke: var(--grid-stroke);
+        }
+
+        header {
+            background: var(--bg-header);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-light);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1.5rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.25rem;
+            color: var(--text-accent);
+            text-decoration: none;
+            font-weight: 700;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            font-weight: 600;
+            transition: color 0.2s;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-body);
+        }
+
+        .docs-container {
+            max-width: var(--max-width);
+            margin: 0 auto;
+            padding: 3rem 2rem;
+            display: grid;
+            grid-template-columns: var(--sidebar-width) 1fr;
+            gap: 3rem;
+        }
+
+        .sidebar {
+            position: sticky;
+            top: 6rem;
+            height: fit-content;
+        }
+
+        .sidebar h3 {
+            color: var(--text-accent);
+            font-size: 0.875rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.875rem;
+            display: block;
+            padding: 0.5rem 0;
+            transition: color 0.2s;
+        }
+
+        .sidebar a:hover {
+            color: var(--text-body);
+        }
+
+        .content {
+            max-width: var(--content-width);
+        }
+
+        .content h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .content h2 {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-top: 3rem;
+            margin-bottom: 1rem;
+            padding-top: 2rem;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .content h2:first-of-type {
+            border-top: none;
+            padding-top: 0;
+        }
+
+        .content h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-accent);
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .content p {
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+
+        .content ul, .content ol {
+            color: var(--text-muted);
+            margin-left: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .content code {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            padding: 0.2rem 0.4rem;
+            border-radius: 0.25rem;
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            color: var(--text-body);
+        }
+
+        .code-block {
+            background: var(--bg-card);
+            border: 1px solid var(--border-main);
+            border-radius: 0.5rem;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            overflow-x: auto;
+        }
+
+        .code-block pre {
+            color: var(--text-body);
+            font-family: var(--font-mono);
+            font-size: 0.9rem;
+        }
+
+        .note {
+            background: var(--bg-card);
+            border-left: 4px solid var(--border-note);
+            border-radius: 0.5rem;
+            padding: 1rem 1.5rem;
+            margin: 1.5rem 0;
+        }
+
+        .note p {
+            color: var(--text-body);
+        }
+
+        .warning {
+            background: var(--bg-warning);
+            border-left: 4px solid var(--border-warning);
+        }
+
+        .warning p {
+            color: var(--text-warning);
+        }
+
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-light);
+            color: var(--text-footer);
+            margin-top: 4rem;
+        }
+
+        footer a {
+            color: var(--text-muted);
+            text-decoration: none;
+            transition: color 0.2s;
+        }
+
+        footer a:hover {
+            color: var(--text-body);
+        }
+
+        @media (max-width: 1024px) {
+            .docs-container {
+                grid-template-columns: 1fr;
+            }
+
+            .sidebar {
+                position: static;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="bg-pattern">
+        <svg>
+            <defs>
+                <pattern id="grid" width="50" height="50" patternUnits="userSpaceOnUse">
+                    <path d="M 50 0 L 0 0 0 50" fill="none" stroke-width="1"/>
+                </pattern>
+            </defs>
+            <rect width="100%" height="100%" fill="url(#grid)" />
+        </svg>
+    </div>
+
+    <header>
+        <nav>
+            <a href="index.html" class="logo">Elara Desktop</a>
+            <ul class="nav-links">
+                <li><a href="index.html#features">Features</a></li>
+                <li><a href="docs.html">Documentation</a></li>
+                <li><a href="https://github.com/joshm998/elara">GitHub</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="docs-container">
+            <aside class="sidebar">
+                <h3>Documentation</h3>
+                <ul>
+                    <li><a href="#getting-started">Getting Started</a></li>
+                    <li><a href="#install-fedora">Fedora Installation</a></li>
+                    <li><a href="#install-asahi">Asahi Linux Installation</a></li>
+                    <li><a href="#troubleshooting">Troubleshooting</a></li>
+                </ul>
+            </aside>
+
+            <article class="content">
+                <h1>Documentation</h1>
+                <p>Complete installation and setup guide for Elara Desktop</p>
+
+                <h2 id="getting-started">Getting Started</h2>
+                <p>Elara Desktop is a modern desktop environment designed specifically for Fedora Linux and Asahi Linux on Apple Silicon Macs. This guide will walk you through the installation process for both platforms.</p>
+
+                <h3>Requirements</h3>
+                <ul>
+                    <li>Fedora 42 or newer (x86_64)</li>
+                    <li>OR Asahi Linux (aarch64) on M1/M2 Mac</li>
+                    <li>Active internet connection</li>
+                    <li>Sudo privileges</li>
+                </ul>
+
+                <h2 id="install-fedora">Fedora Installation</h2>
+                <p>Installing Elara Desktop on Fedora is straightforward using our automated installer.</p>
+
+                <h3>Quick Install</h3>
+                <p>Run the following command in your terminal:</p>
+
+                <div class="code-block">
+                    <pre>wget -qO- https://elara.dev/install.sh | bash</pre>
+                </div>
+
+                <p>The installer will:</p>
+                <ol>
+                    <li>Check your system compatibility</li>
+                    <li>Enable the Elara COPR repository</li>
+                    <li>Install Elara Desktop and all dependencies</li>
+                    <li>Configure your system</li>
+                </ol>
+
+                <h3>Manual Installation</h3>
+                <p>If you prefer to install manually, follow these steps:</p>
+
+                <div class="code-block">
+                    <pre># Enable the COPR repository
+sudo dnf copr enable joshm998/elara -y
+
+# Install Elara Desktop
+sudo dnf install elara-desktop -y</pre>
+                </div>
+
+                <h2 id="install-asahi">Asahi Linux Installation</h2>
+                <p>Installing Elara Desktop on Asahi Linux requires a few additional steps.</p>
+
+            
+                <h3>Getting Help</h3>
+                <p>If you need additional help:</p>
+                <ul>
+                    <li>Check the <a href="https://github.com/joshm998/elara/issues" style="color: var(--text-body); text-decoration: underline;">GitHub Issues</a></li>
+                </ul>
+            </article>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Elara Desktop</p>
+        <p style="margin-top: 0.5rem;">
+            <a href="https://github.com/joshm998/elara">GitHub</a> •
+            <a href="https://github.com/joshm998/elara/blob/main/LICENSE">License</a>
+        </p>
+    </footer>
+</body>
+</html>
